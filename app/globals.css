@@ -1,26 +1,601 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* === CUSTOM COLOR THEME === */
+@theme {
+  /* Extended Gray Scale */
+  --color-gray-900: #0a0a0a;
+  --color-gray-800: #171717;
+  --color-gray-700: #262626;
+  --color-gray-600: #404040;
+  --color-gray-500: #a1a1aa;
+  --color-gray-400: #d4d4d8;
 
-@theme inline {
+  /* Vibrant Colors */
+  --color-blue-600: #9e5af8;
+  --color-yellow-400: #fbbf24;
+  --color-yellow-500: #f59e0b;
+  --color-teal-400: #22d3ee;
+  --color-red-500: #ef4444;
+  --color-orange-500: #f97316;
+  --color-purple-500: #a855f7;
+  
+  /* Your custom theme colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* Font configuration */
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-lora);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  
+  /* Border radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.625rem;
+  --background: rgb(255, 255, 255);
+  --foreground: rgb(10, 10, 10);
+  --card: rgb(255, 255, 255);
+  --card-foreground: rgb(10, 10, 10);
+  --popover: rgb(255, 255, 255);
+  --popover-foreground: rgb(10, 10, 10);
+  --primary: rgb(23, 23, 23);
+  --primary-foreground: rgb(250, 250, 250);
+  --secondary: rgb(245, 245, 245);
+  --secondary-foreground: rgb(23, 23, 23);
+  --muted: rgb(245, 245, 245);
+  --muted-foreground: rgb(115, 115, 115);
+  --accent: rgb(245, 245, 245);
+  --accent-foreground: rgb(23, 23, 23);
+  --destructive: rgb(231, 0, 11);
+  --destructive-foreground: rgb(255, 255, 255);
+  --border: rgb(229, 229, 229);
+  --input: rgb(229, 229, 229);
+  --ring: rgb(161, 161, 161);
+  --chart-1: rgb(145, 197, 255);
+  --chart-2: rgb(58, 129, 246);
+  --chart-3: rgb(37, 99, 239);
+  --chart-4: rgb(26, 78, 218);
+  --chart-5: rgb(31, 63, 173);
+  --sidebar: rgb(250, 250, 250);
+  --sidebar-foreground: rgb(10, 10, 10);
+  --sidebar-primary: rgb(23, 23, 23);
+  --sidebar-primary-foreground: rgb(250, 250, 250);
+  --sidebar-accent: rgb(245, 245, 245);
+  --sidebar-accent-foreground: rgb(23, 23, 23);
+  --sidebar-border: rgb(229, 229, 229);
+  --sidebar-ring: rgb(161, 161, 161);
+}
+
+.dark {
+  --background: rgb(10, 10, 10);
+  --foreground: rgb(250, 250, 250);
+  --card: rgb(23, 23, 23);
+  --card-foreground: rgb(250, 250, 250);
+  --popover: rgb(38, 38, 38);
+  --popover-foreground: rgb(250, 250, 250);
+  --primary: rgb(158, 90, 248);
+  --primary-foreground: rgb(0, 0, 0);
+  --secondary: rgb(34, 197, 94);
+  --secondary-foreground: rgb(250, 250, 250);
+  --muted: rgb(38, 38, 38);
+  --muted-foreground: rgb(161, 161, 161);
+  --accent: rgb(192, 132, 252);
+  --accent-foreground: rgb(250, 250, 250);
+  --destructive: rgb(255, 100, 103);
+  --destructive-foreground: rgb(250, 250, 250);
+  --border: rgb(40, 40, 40);
+  --input: rgb(52, 52, 52);
+  --ring: rgb(115, 115, 115);
+  --chart-1: rgb(145, 197, 255);
+  --chart-2: rgb(58, 129, 246);
+  --chart-3: rgb(37, 99, 239);
+  --chart-4: rgb(26, 78, 218);
+  --chart-5: rgb(31, 63, 173);
+  --sidebar: rgb(23, 23, 23);
+  --sidebar-foreground: rgb(250, 250, 250);
+  --sidebar-primary: rgb(20, 71, 230);
+  --sidebar-primary-foreground: rgb(250, 250, 250);
+  --sidebar-accent: rgb(38, 38, 38);
+  --sidebar-accent-foreground: rgb(250, 250, 250);
+  --sidebar-border: rgb(40, 40, 40);
+  --sidebar-ring: rgb(82, 82, 82);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: hidden;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--muted);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+    opacity: 0.8;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .container {
+    @apply mx-auto max-w-screen-2xl px-4 md:px-6 lg:px-8;
+  }
+  
+  .yellow-btn {
+    @apply h-12 cursor-pointer bg-gradient-to-b from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-400 text-gray-900 font-medium text-base rounded-lg shadow-lg disabled:opacity-50;
+  }
+  
+  .primary-btn {
+    @apply h-12 cursor-pointer bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-base rounded-lg shadow-lg disabled:opacity-50 transition-colors;
+  }
+  
+  .home-wrapper {
+    @apply text-muted-foreground flex-col gap-4 md:gap-10 items-center sm:items-start;
+  }
+  
+  .home-section {
+    @apply w-full gap-8 grid-cols-1 md:grid-cols-2 xl:grid-cols-3;
+  }
+  
+  .header {
+    @apply z-50 w-full h-[70px] bg-card border-b border-border;
+  }
+  
+  .header-wrapper {
+    @apply flex justify-between items-center px-6 py-4 text-muted-foreground;
+  }
+  
+  .auth-layout {
+    @apply flex flex-col justify-between lg:flex-row h-screen bg-background relative overflow-hidden;
+  }
+  
+  .auth-logo {
+    @apply pt-6 lg:pt-8 mb-8 lg:mb-12;
+  }
+  
+  .auth-left-section {
+    @apply w-full lg:w-[45%] lg:h-screen px-6 lg:px-16 flex flex-col overflow-y-auto;
+  }
+  
+  .auth-right-section {
+    @apply w-full max-lg:border-t max-lg:border-border lg:w-[55%] lg:h-screen bg-card px-6 py-4 md:p-6 lg:py-12 lg:px-18 flex flex-col justify-start;
+  }
+  
+  .auth-blockquote {
+    @apply text-sm md:text-xl lg:text-2xl font-medium text-muted-foreground mb-1 md:mb-6 lg:mb-8;
+  }
+  
+  .auth-testimonial-author {
+    @apply text-xs md:text-lg font-bold text-muted-foreground not-italic;
+  }
+  
+  .auth-dashboard-preview {
+    @apply border-6 border-card left-0 hidden w-[1024px] h-auto max-w-none lg:block rounded-xl shadow-2xl;
+  }
+  
+  .form-title {
+    @apply text-4xl font-bold text-foreground mb-10;
+  }
+  
+  .form-label {
+    @apply text-sm font-medium text-foreground;
+  }
+  
+  .form-input {
+    @apply h-12 px-3 py-3 text-foreground text-base placeholder:text-muted-foreground border-border bg-input rounded-lg focus:!border-primary focus:ring-0;
+  }
+  
+  .select-trigger {
+    @apply w-full !h-12 px-3 py-3 text-base border-border bg-input text-foreground rounded-lg focus:!border-primary focus:ring-0;
+  }
+  
+  .country-select-trigger {
+    @apply h-12 px-3 py-3 text-base w-full justify-between font-normal border-border bg-input text-muted-foreground rounded-lg focus:!border-primary focus:ring-0;
+  }
+  
+  .country-select-input {
+    @apply !bg-input text-muted-foreground border-0 border-b border-border rounded-none focus:ring-0 placeholder:text-muted-foreground;
+  }
+  
+  .country-select-empty {
+    @apply text-muted-foreground py-6 text-center !bg-input;
+  }
+  
+  .country-select-item {
+    @apply text-foreground cursor-pointer px-3 py-2 rounded-sm bg-input hover:!bg-muted;
+  }
+  
+  .footer-link {
+    @apply text-muted-foreground font-medium hover:text-primary hover:underline transition-colors;
+  }
+  
+  .search-text {
+    @apply cursor-pointer hover:text-primary;
+  }
+  
+  .search-btn {
+    @apply cursor-pointer px-4 py-2 w-fit flex items-center gap-2 text-sm md:text-base bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded;
+  }
+  
+  .search-dialog {
+    @apply !bg-card lg:min-w-[800px] border-border fixed top-10 left-1/2 -translate-x-1/2 translate-y-10;
+  }
+  
+  .search-field {
+    @apply !bg-card border-b border-border relative;
+  }
+  
+  .search-list {
+    @apply !bg-card max-h-[400px];
+  }
+  
+  .search-list-indicator {
+    @apply px-5 py-2;
+  }
+  
+  .search-list-empty {
+    @apply py-6 !bg-transparent text-center text-muted-foreground;
+  }
+  
+  .search-input {
+    @apply !bg-card border-0 text-muted-foreground placeholder:text-muted-foreground focus:ring-0 text-base h-14 pr-10;
+  }
+  
+  .search-loader {
+    @apply absolute right-12 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground animate-spin;
+  }
+  
+  .search-count {
+    @apply py-2 px-4 text-sm font-medium text-muted-foreground bg-muted border-b border-border;
+  }
+  
+  .search-item {
+    @apply rounded-none my-3 px-1 w-full data-[selected=true]:bg-muted;
+  }
+  
+  .search-item-link {
+    @apply px-2 w-full cursor-pointer border-b border-border last:border-b-0 transition-colors flex items-center gap-3;
+  }
+  
+  .search-item-name {
+    @apply font-medium text-base text-muted-foreground;
+  }
+  
+  .nav-list {
+    @apply flex flex-col sm:flex-row p-2 gap-3 sm:gap-10 font-medium;
+  }
+  
+  .stock-details-container {
+    @apply w-full grid-cols-1 gap-6 xl:grid-cols-3 space-y-6 sm:space-y-8;
+  }
+  
+  .watchlist-btn {
+    @apply bg-primary text-base hover:bg-primary/90 text-primary-foreground w-full rounded h-11 font-semibold cursor-pointer;
+  }
+  
+  .watchlist-remove {
+    @apply bg-destructive! hover:bg-destructive/90! text-destructive-foreground!;
+  }
+  
+  .watchlist-empty-container {
+    @apply container gap-8 flex-col items-center md:mt-10 p-6 text-center;
+  }
+  
+  .watchlist-empty {
+    @apply flex flex-col items-center justify-center text-center;
+  }
+  
+  .watchlist-star {
+    @apply h-16 w-16 text-muted-foreground mb-4;
+  }
+  
+  .empty-title {
+    @apply text-xl font-semibold text-foreground mb-2;
+  }
+  
+  .empty-description {
+    @apply text-muted-foreground mb-6 max-w-md;
+  }
+  
+  .watchlist-container {
+    @apply flex flex-col-reverse lg:grid lg:grid-cols-3 gap-8;
+  }
+  
+  .watchlist {
+    @apply lg:col-span-2 space-y-8;
+  }
+  
+  .watchlist-alerts {
+    @apply items-start gap-6 h-full flex-col w-full lg:col-span-1;
+  }
+  
+  .watchlist-icon-btn {
+    @apply w-fit cursor-pointer hover:bg-transparent! text-muted-foreground hover:text-primary;
+  }
+  
+  .watchlist-icon-added {
+    @apply !text-primary hover:!text-primary/80;
+  }
+  
+  .watchlist-icon {
+    @apply w-8 h-8 rounded-full flex items-center justify-center bg-muted;
+  }
+  
+  .trash-icon {
+    @apply h-4 w-4 text-muted-foreground hover:text-destructive;
+  }
+  
+  .star-icon {
+    @apply h-4 w-4;
+  }
+  
+  .watchlist-title {
+    @apply text-xl md:text-2xl font-bold text-foreground;
+  }
+  
+  .watchlist-table {
+    @apply !relative overflow-hidden !w-full bg-card border !border-border !rounded-lg;
+  }
+  
+  .table-header-row {
+    @apply text-muted-foreground font-medium bg-muted border-b border-border hover:bg-muted;
+  }
+  
+  .table-header:first-child {
+    @apply pl-4;
+  }
+  
+  .table-row {
+    @apply border-b cursor-pointer text-foreground border-border hover:bg-muted/50 transition-colors;
+  }
+  
+  .table-cell {
+    @apply font-medium text-base;
+  }
+  
+  .add-alert {
+    @apply flex text-sm items-center whitespace-nowrap gap-1.5 px-3 w-fit py-2 text-primary border border-primary/20 rounded font-medium bg-transparent hover:bg-transparent cursor-pointer transition-colors;
+  }
+  
+  .watchlist-news {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4;
+  }
+  
+  .news-item {
+    @apply bg-card rounded-lg border w-full border-border p-4 duration-200 hover:border-border cursor-pointer;
+  }
+  
+  .news-tag {
+    @apply inline-block w-fit px-2 py-1 mb-5 rounded bg-muted text-accent text-sm font-mono font-medium;
+  }
+  
+  .news-title {
+    @apply text-lg font-semibold text-foreground leading-tight mb-3 line-clamp-2;
+  }
+  
+  .news-meta {
+    @apply flex items-center text-sm text-muted-foreground mb-1;
+  }
+  
+  .news-summary {
+    @apply text-muted-foreground flex-1 text-base leading-relaxed mb-3 line-clamp-3;
+  }
+  
+  .news-cta {
+    @apply text-sm align-bottom text-primary hover:text-muted-foreground;
+  }
+  
+  .alert-dialog {
+    @apply bg-card border-border text-muted-foreground max-w-md;
+  }
+  
+  .alert-title {
+    @apply text-xl font-semibold text-foreground;
+  }
+  
+  .alert-list {
+    @apply overflow-y-auto w-full max-h-[911px] rounded-lg flex border border-border flex-col gap-4 bg-card p-3 flex-1;
+  }
+  
+  .alert-empty {
+    @apply px-6 py-8 text-center text-muted-foreground/50;
+  }
+  
+  .alert-item {
+    @apply p-4 rounded-lg bg-muted border border-border;
+  }
+  
+  .alert-name {
+    @apply mb-2 text-lg text-primary font-semibold;
+  }
+  
+  .alert-details {
+    @apply flex border-b pb-3 items-center justify-between gap-3 mb-2;
+  }
+  
+  .alert-company {
+    @apply text-muted-foreground text-base;
+  }
+  
+  .alert-price {
+    @apply text-foreground font-bold;
+  }
+  
+  .alert-actions {
+    @apply flex items-end justify-between;
+  }
+  
+  .alert-update-btn {
+    @apply text-muted-foreground rounded-full bg-transparent hover:bg-secondary/15 cursor-pointer;
+  }
+  
+  .alert-delete-btn {
+    @apply text-muted-foreground rounded-full hover:bg-destructive/15 bg-transparent cursor-pointer transition-colors;
+  }
+}
+
+/* Market News Component Styles */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar that shows on hover */
+.scrollbar-hide-default {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.scrollbar-hide-default::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollbar-hide-default::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-hide-default::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.scrollbar-hide-default:hover {
+  scrollbar-color: var(--border) transparent;
+}
+
+.scrollbar-hide-default:hover::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+}
+
+.scrollbar-hide-default::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted-foreground);
+}
+
+/* TradingView Widget Styles - Adapted for your theme */
+.tradingview-widget-container {
+  position: relative;
+  background-color: var(--card) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+.tv-embed-widget-wrapper__body {
+  background-color: var(--card) !important;
+}
+
+.tradingview-widget-container__widget {
+  background-color: var(--card) !important;
+  height: 100% !important;
+}
+
+.widget-stock-heatmap-container .screenerMapWrapper-BBVfGP0b {
+  overflow: hidden !important;
+  background: var(--card) !important;
+  background-color: var(--card) !important;
+}
+
+.canvasContainer-tyaAU8aH {
+  background: var(--card) !important;
+  background-color: var(--card) !important;
+}
+
+.tv-site-widget--bg_none {
+  background-color: transparent !important;
+}
+
+.tradingview-widget-copyright {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  text-align: center;
+  padding: 4px 0;
+  background-color: transparent;
+}
+
+.tradingview-widget-copyright a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.tradingview-widget-copyright a:hover {
+  color: var(--primary);
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.tv-embed-widget-wrapper .tv-embed-widget-wrapper__body {
+  background: var(--card) !important;
+  background-color: var(--card) !important;
+}
+
+.tradingview-widget-container iframe {
+  background-color: var(--card) !important;
+  width: 100% !important;
+}
+
+.custom-chart.tradingview-widget-container iframe {
+  border: 1px solid var(--border);
+  border-radius: 8px !important;
+  overflow: hidden !important;
 }
